@@ -24,3 +24,16 @@ describe("thresholds", () => {
   test("a lower PSNR fails", () => expect(check([e(m({ psnr: 20 }))], th).some((f) => f.includes("PSNR"))).toBe(true));
   test("missing threshold fails", () => expect(check([e(m())], {})[0]).toContain("no threshold"));
 });
+
+describe("bundles with their own thresholds", () => {
+  const entries = [e(m({ globalSsim: 0.99 }), "a"), e(m({ globalSsim: 0.9 }), "low")];
+  const th = deriveThresholds(entries, ["low"]);
+  test("do not loosen the pooled set", () => {
+    expect(th[key("Default", 512, "white")]!.minGlobalSsim).toBeCloseTo(1 - 0.01 * 1.1, 4);
+    expect(th[`low/${key("Default", 512, "white")}`]!.minGlobalSsim).toBeCloseTo(1 - 0.1 * 1.1, 4);
+  });
+  test("each passes its own set, and the pooled one rejects the low bundle", () => {
+    expect(check(entries, th)).toEqual([]);
+    expect(check([e(m({ globalSsim: 0.9 }), "other")], th).length).toBe(1);
+  });
+});

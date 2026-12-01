@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 // bun run fidelity --corpus <dir> --goldens <dir> --candidates <dir> [--out report.json]
-//                  [--thresholds fidelity/thresholds.json] [--check | --write-thresholds [path]]
+//                  [--thresholds fidelity/thresholds.json] [--check | --write-thresholds] [--own a,b: bundles with their own thresholds]
 // Layout of goldens and candidates: <size>/<Rendition>/<bundle>.png; the corpus is a directory of <bundle>.icon.
 // The harness contains no icons: everything is given by path.
 import fs from "node:fs";
@@ -80,12 +80,17 @@ export function summary(entries: Entry[]): string {
   return lines.join("\n");
 }
 
-/** Worst measured value per rendition x size x surface, with a 10 % margin (PSNR 1 dB, similarities 10 % of the gap to 1). */
-export function deriveThresholds(entries: Entry[]): Thresholds {
+/** A bundle with its own threshold set ("<bundle>/<rendition>/<size>/<surface>") wins over the pooled one. */
+export const bundleKey = (bundle: string, k: string) => `${bundle}/${k}`;
+
+/** Worst measured value per rendition x size x surface, with a 10 % margin (PSNR 1 dB, similarities 10 % of the gap to 1).
+ * The bundles named in `own` are not pooled: each gets thresholds from its own measurements (a near-white icon has a
+ * far lower global SSIM at the same quality, which must not loosen the check for the rest). */
+export function deriveThresholds(entries: Entry[], own: string[] = []): Thresholds {
   const out: Thresholds = {};
   const groups = new Map<string, Entry[]>();
   for (const e of entries) {
-    const k = key(e.rendition, e.size, e.surface);
+    const k = own.includes(e.bundle) ? bundleKey(e.bundle, key(e.rendition, e.size, e.surface)) : key(e.rendition, e.size, e.surface);
     groups.set(k, [...(groups.get(k) ?? []), e]);
   }
   const r = (v: number) => Math.round(v * 1e4) / 1e4;
@@ -105,7 +110,8 @@ export function deriveThresholds(entries: Entry[]): Thresholds {
 export function check(entries: Entry[], th: Thresholds): string[] {
   const fails: string[] = [];
   for (const e of entries) {
-    const t = th[key(e.rendition, e.size, e.surface)];
+    const k = key(e.rendition, e.size, e.surface);
+    const t = th[bundleKey(e.bundle, k)] ?? th[k];
     const id = `${e.bundle} ${e.rendition} ${e.size} ${e.surface}`;
     if (!t) { fails.push(`${id}: no threshold`); continue; }
     const m = e.metrics;
@@ -122,7 +128,7 @@ export function check(entries: Entry[], th: Thresholds): string[] {
 }
 
 function parseArgs(argv: string[]) {
-  const o = { corpus: "", goldens: "", candidates: "", out: "", thresholds: path.join(import.meta.dir, "thresholds.json"), check: false, writeThresholds: false };
+  const o = { corpus: "", goldens: "", candidates: "", out: "", thresholds: path.join(import.meta.dir, "thresholds.json"), check: false, writeThresholds: false, own: [] as string[] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     const val = () => { const v = argv[++i]; if (v === undefined) throw new Error(`${a} needs a value`); return v; };
@@ -131,6 +137,7 @@ function parseArgs(argv: string[]) {
     else if (a === "--candidates") o.candidates = val();
     else if (a === "--out") o.out = val();
     else if (a === "--thresholds") o.thresholds = val();
+    else if (a === "--own") o.own = val().split(",").filter(Boolean);
     else if (a === "--check") o.check = true;
     else if (a === "--write-thresholds") o.writeThresholds = true;
     else throw new Error(`unknown option ${a}`);
@@ -146,7 +153,7 @@ if (import.meta.main) {
     console.log(summary(entries));
     if (o.out) fs.writeFileSync(o.out, JSON.stringify({ sizes: SIZES, entries }, null, 1));
     if (o.writeThresholds) {
-      fs.writeFileSync(o.thresholds, JSON.stringify(deriveThresholds(entries), null, 2) + "\n");
+      fs.writeFileSync(o.thresholds, JSON.stringify(deriveThresholds(entries, o.own), null, 2) + "\n");
       console.log(`\nwrote ${o.thresholds}`);
     }
     if (o.check) {

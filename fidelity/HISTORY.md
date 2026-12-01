@@ -104,3 +104,58 @@ the layer edge). 32 px is not retuned (Default 20.4-26.6 dB; the thresholds only
 
 The shader edits are GLSL only (WGSL unchanged), so the WebGPU path differs from WebGL2 until ported. The default
 translucency change (`defaultTranslucency` in model/types.ts) also changes the app's default for new groups.
+
+## Run 3: automatic fills
+
+Trigger: the Phase 3 editor gate. A hand-made icon from the web editor's New icon template (`gatemoon`: document `"fill": "automatic"`,
+one glass layer with no fill) scored Default 24.5 dB / wSSIM 0.961 at 512, far below the corpus (31.8-36.0): ictool draws the automatic
+background near-white, Refract drew a bluish-grey gradient. None of the 7 corpus bundles uses an automatic fill (all have explicit
+`fill-specializations`), so the corpus could not see it.
+
+Root cause 1, the document background: `paintBackground` painted a made-up "system" gradient, rgb(246,247,250) -> rgb(219,222,230) in
+light and rgb(60,60,66) -> rgb(24,24,28) in dark. Measured from the ictool goldens (background-only goldens at 256 and the 512 renders,
+row means over x 60-196, stored Display P3 numbers, dither +-1): the automatic background is neutral and vertical, identical in
+gatemoon, autocolor and autograd.
+
+| rendition | top (flat above y = 9 %) | bottom (flat below y = 91 %) | samples |
+| --- | --- | --- | --- |
+| Default | 255,255,255 | 246,246,246 | 255.0 at 24, 253.5 at 64, 250.6 at 128, 247.5 at 192, 245.7 at 232 (of 256) |
+| Dark | 31,31,31 | 15,15,15 | 31.2 at 16, 27.9 at 64, 23.0 at 128, 18.0 at 192, 15.0 at 236 |
+| TintedLight / TintedDark / ClearLight / ClearDark | the flat body colour of the rendition, as for any background (the harness backdrop) | | 109,90,201 / 36,31,47 / 128 / 43 |
+
+The span is the same 0.82 as every background gradient. Fix: those two stop pairs in `paintBackground` (`src/render/compositor.ts`).
+
+Root cause 2, the automatic-gradient layer fill (`{"automatic-gradient": colour}`): Refract ramped from the colour to 0.78x (Default)
+or 0.55x (Dark) of it over the whole canvas. ictool's glass layer reads (autograd, primary p3 64,140,204): Default 80,157,222 at the layer
+top to 78,152,208 at the bottom, Dark 80,159,223 to 53,116,167. Fitted as per-channel multiples of the authored colour, over a 0.82 span:
+Default top x(1.25,1.13,1.12), bottom x(1.23,1.08,0.985); Dark top x(1.44,1.28,1.22), bottom x(0.64,0.69,0.69)
+(`AUTO_GRADIENT_LIGHT/DARK`, `fillShape`). This is a fit to ONE colour (a blue); a different hue may need a different model, which is
+the next thing to measure. The document-level `automatic-gradient` background (`paintBackground`) was not measured and still uses the old
+0.78 / 0.55 shade. A solid layer fill and an automatic or missing layer fill needed no change (autocolor 35.9 / 32.6 dB, gatemoon
+interior within 1-2 levels).
+
+Corpus: `gatemoon` (the owner's icon, automatic background + missing layer fill), `autocolor` (automatic background + solid coloured
+glass layer), `autograd` (automatic background + automatic-gradient glass layer) added to the engine's `testdata/fidelity` with ictool
+goldens at 6 renditions x 3 sizes (and 256 px background-only goldens). 10 bundles now.
+
+Measurements, 512 px over white (PSNR dB / windowed SSIM):
+
+| step | gatemoon Default | gatemoon Dark | autograd Default | autograd Dark | old 7 Default | old 7 Dark |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 run-2 state | 24.5 / 0.961 | 21.5 / 0.845 | 23.5 / 0.959 | 20.3 / 0.851 | 31.8-36.0 / 0.974-0.987 | 31.1-33.3 / 0.966-0.983 |
+| 1 automatic background | 39.2 / 0.978 | 32.8 / 0.979 | 28.3 / 0.971 | 24.0 / 0.967 | unchanged | unchanged |
+| 2 automatic-gradient layer (final) | 39.2 / 0.978 | 32.8 / 0.979 | 33.5 / 0.975 | 30.5 / 0.976 | unchanged | unchanged |
+
+The 7 old bundles' PNGs are byte-identical before and after (none uses an automatic fill). The Tinted and Clear renditions are not tuned
+(15.9-28.7 dB at 512 across the four, over white) and were not touched by this run; gatemoon at 512 for them is the same as before:
+TintedLight 19.8, TintedDark 28.4, ClearLight 22.4, ClearDark 26.3.
+
+Thresholds: a local SwiftShader render (no Docker daemon in this session) of the unchanged old corpus is not byte-equal to the run-2
+Docker render: 3 of the old thresholds fail by a hair on the same pixels both before and after this run (split TintedDark 256 backdrop
+px>10 % 0.8148 vs 0.7771; sunrise Dark 32 gSSIM 0.9472 vs 0.9481; sunrise TintedDark 32 backdrop gSSIM 0.8325 vs 0.8331). So the pooled
+thresholds were re-derived from the 7 old bundles measured locally (107 of 210 fields a little looser, by 0.02-0.3 dB at 512/256 and up to
+0.7 dB at 32 px; 69 a little tighter). Pooling the new bundles was rejected: gatemoon's white moon on a near-white background is a
+low-variance image, its global SSIM at the same quality is 0.910 (the corpus 0.99), and pooling would have taken the old bundles' Default 512
+gSSIM floor from 0.9943 to 0.9013. `bundles named in --own` (`fidelity/cli.ts`, new `--own a,b`) therefore get their own
+`<bundle>/<rendition>/<size>/<surface>` thresholds from their own measurements; the pooled keys are exactly the old-7 derivation
+(verified equal). `check` looks for the bundle key first. Harness check over all 10 bundles: 300 comparisons pass.

@@ -845,10 +845,15 @@ function fillShape(shape: ImageData, fill: Fill, dark: boolean): ImageData {
   const out = new ImageData(shape.width, shape.height);
   if (fill.kind === "none") return out;
 
-  const [x0, y0, x1, y1] = gradientLine(Math.max(shape.width, shape.height), fill.orientationDeg);
+  const auto = fill.kind === "automaticGradient";
+  const [x0, y0, x1, y1] = gradientLine(Math.max(shape.width, shape.height), fill.orientationDeg, auto ? BACKGROUND_GRADIENT_SPAN : 1);
   const vx = x1 - x0, vy = y1 - y0;
   const denom = vx * vx + vy * vy || 1;
-  const gradientStop = fill.kind === "automaticGradient" ? shade(fill.primaryColor, dark ? 0.55 : 0.78) : fill.secondaryColor;
+  // ictool's automatic gradient: both stops are per-channel multiples of the authored colour (fitted to one golden,
+  // autograd, as the glass layer renders it on iOS 512 px; a lighter top and a darker bottom, much darker in Dark).
+  const autoStops = dark ? AUTO_GRADIENT_DARK : AUTO_GRADIENT_LIGHT;
+  const gradientFrom = auto ? scale3(fill.primaryColor, autoStops[0]) : fill.primaryColor;
+  const gradientStop = auto ? scale3(fill.primaryColor, autoStops[1]) : fill.secondaryColor;
 
   for (let y = 0; y < shape.height; y++) {
     for (let x = 0; x < shape.width; x++) {
@@ -858,7 +863,7 @@ function fillShape(shape: ImageData, fill: Fill, dark: boolean): ImageData {
       const t = fill.kind === "linearGradient" || fill.kind === "automaticGradient"
         ? Math.max(0, Math.min(1, ((x - x0) * vx + (y - y0) * vy) / denom))
         : 0;
-      const c = fill.kind === "linearGradient" || fill.kind === "automaticGradient" ? mix(fill.primaryColor, gradientStop, t) : fill.primaryColor;
+      const c = fill.kind === "linearGradient" || auto ? mix(gradientFrom, gradientStop, t) : fill.primaryColor;
       out.data[i] = Math.round(c.r * 255);
       out.data[i + 1] = Math.round(c.g * 255);
       out.data[i + 2] = Math.round(c.b * 255);
@@ -921,6 +926,13 @@ function gradientLine(size: number, deg: number, span = 1): [number, number, num
   return [size / 2 - dx, size / 2 - dy, size / 2 + dx, size / 2 + dy];
 }
 
+const AUTO_GRADIENT_LIGHT: [[number, number, number], [number, number, number]] = [[1.25, 1.13, 1.12], [1.23, 1.08, 0.985]];
+const AUTO_GRADIENT_DARK: [[number, number, number], [number, number, number]] = [[1.44, 1.28, 1.22], [0.64, 0.69, 0.69]];
+
+function scale3(c: IcColor, k: [number, number, number]): IcColor {
+  return { r: Math.min(1, c.r * k[0]), g: Math.min(1, c.g * k[1]), b: Math.min(1, c.b * k[2]), a: c.a };
+}
+
 function shade(c: IcColor, amount: number): IcColor {
   return {
     r: Math.max(0, Math.min(1, c.r * amount)),
@@ -948,9 +960,11 @@ function paintBackground(ctx: CanvasRenderingContext2D, doc: IconDocument, size:
     grad.addColorStop(0, cssColor(f.primaryColor));
     grad.addColorStop(1, cssColor(shade(f.primaryColor, dark ? 0.55 : 0.78)));
   } else {
-    // automatic: system background gradient
-    if (dark) { grad.addColorStop(0, "rgb(60,60,66)"); grad.addColorStop(1, "rgb(24,24,28)"); }
-    else { grad.addColorStop(0, "rgb(246,247,250)"); grad.addColorStop(1, "rgb(219,222,230)"); }
+    // automatic: ictool's system background, measured from its goldens (gatemoon, iOS 512 and 256 px): a neutral
+    // vertical ramp, near-white in Default (255 -> 246) and near-black in Dark (31 -> 15), the same 0.82 span
+    // as every background gradient (flat outside it).
+    if (dark) { grad.addColorStop(0, "rgb(31,31,31)"); grad.addColorStop(1, "rgb(15,15,15)"); }
+    else { grad.addColorStop(0, "rgb(255,255,255)"); grad.addColorStop(1, "rgb(246,246,246)"); }
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
