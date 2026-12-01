@@ -910,10 +910,14 @@ function cssColor(c: IcColor): string {
   return `rgba(${to(c.r)},${to(c.g)},${to(c.b)},${c.a})`;
 }
 
-function gradientLine(size: number, deg: number): [number, number, number, number] {
+/** Fraction of the canvas the background gradient's start..stop line spans (centred). Measured against ictool: its
+ * gradient reaches the end stops about 9 % in from each edge (run 1, fidelity/HISTORY.md). */
+export const BACKGROUND_GRADIENT_SPAN = 0.82;
+
+function gradientLine(size: number, deg: number, span = 1): [number, number, number, number] {
   const r = (deg * Math.PI) / 180;
-  const dx = Math.cos(r) * size * 0.5;
-  const dy = Math.sin(r) * size * 0.5;
+  const dx = Math.cos(r) * size * 0.5 * span;
+  const dy = Math.sin(r) * size * 0.5 * span;
   return [size / 2 - dx, size / 2 - dy, size / 2 + dx, size / 2 + dy];
 }
 
@@ -935,7 +939,7 @@ function paintBackground(ctx: CanvasRenderingContext2D, doc: IconDocument, size:
     ctx.fillRect(0, 0, size, size);
     return;
   }
-  const line = gradientLine(size, f.kind === "automatic" ? 90 : f.orientationDeg);
+  const line = gradientLine(size, f.kind === "automatic" ? 90 : f.orientationDeg, BACKGROUND_GRADIENT_SPAN);
   const grad = ctx.createLinearGradient(...line);
   if (f.kind === "linearGradient") {
     grad.addColorStop(0, cssColor(f.primaryColor));

@@ -20,6 +20,8 @@ The Tauri app and its build (`vite.config.ts`, `src-tauri/`) are unchanged.
 - `NOTICE.md`: this file.
 
 ## Modified
+- `src/render/compositor.ts`, `src/render/highlightParameters.ts`, `src/render/uniforms.ts`: Default/Dark glass retuned against Apple ictool renders (background gradient span 0.82, container static light off and light vector (0,1), narrower top/bottom rim, thinner layer highlight); measured in `fidelity/HISTORY.md`. Also shifts the WebGPU path (shared constants), not measured there.
+- `fidelity/thresholds.json`: tightened from the retuned measurements.
 - `package.json`: scripts `build:headless` and `test`; dev dependency `playwright-core@1.65.1` (also moves `@webgpu/types` into alphabetical order).
 - `bun.lock`: follows the dependency change.
 - `.gitignore`: ignores `dist-headless`.

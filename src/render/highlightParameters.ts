@@ -13,7 +13,7 @@ function sizeValue(values: SizeValues, size: number): number {
 
 export function glyphHighlightParameters(size: number, width: number | null) {
   return {
-    width: width ?? sizeValue([12, 12, 10, 10], size),
+    width: width ?? 0.3 * sizeValue([12, 12, 10, 10], size), // run 1: 0.3x, ictool layer rim is about 2 px at 512
     inset: sizeValue([6, 0, 2, 3], size),
     minInsetPixels: sizeValue([1, 0, 0, 0], size),
     staticOpacity: sizeValue([0.08, 0.05, 0.05, 0.03], size),
@@ -21,6 +21,8 @@ export function glyphHighlightParameters(size: number, width: number | null) {
     curvature: sizeValue([0.8, 0, 0, 0], size),
   };
 }
+
+const TOP_RIM_WIDTH = 0.7, TOP_RIM_OPACITY = 1.5, BOTTOM_RIM_WIDTH = 0.7, BOTTOM_RIM_OPACITY = 1.15;
 
 /** Pass-specific packing for chiclet_highlight; never used as material uniforms. */
 export function chicletHighlightUniforms(renderSize: number, iconSize: number, doc: IconDocument): Float32Array<ArrayBuffer> {
@@ -34,15 +36,17 @@ export function chicletHighlightUniforms(renderSize: number, iconSize: number, d
   // Each lobe: width in render pixels, angular threshold, inset, opacity.
   // Native angular spreads are 78/65/180 degrees. Cosine is the preview's
   // angle-to-dot adapter; the native CPU conversion has not been reconstructed.
-  u.set([width, Math.cos(78 * Math.PI / 180), 0,
-    sizeValue(dark ? [0.4, 0.4, 0.3, 0.2] : [0.6, 0.6, 0.5, 0.4], iconSize)], 20);
-  u.set([width, Math.cos(65 * Math.PI / 180), 0,
-    sizeValue(dark ? [0.25, 0.25, 0.2, 0.15] : [0.4, 0.4, 0.3, 0.25], iconSize)], 24);
+  // Run 1 (fidelity/HISTORY.md): with the vertical light, lobe 0 is the top rim and lobe 1 the bottom rim; the
+  // measured ictool rims are a strong top edge and a narrower bottom one.
+  u.set([width * TOP_RIM_WIDTH, Math.cos(78 * Math.PI / 180), 0,
+    TOP_RIM_OPACITY * sizeValue(dark ? [0.4, 0.4, 0.3, 0.2] : [0.6, 0.6, 0.5, 0.4], iconSize)], 20);
+  u.set([width * BOTTOM_RIM_WIDTH, Math.cos(65 * Math.PI / 180), 0,
+    BOTTOM_RIM_OPACITY * sizeValue(dark ? [0.25, 0.25, 0.2, 0.15] : [0.4, 0.4, 0.3, 0.25], iconSize)], 24);
   u.set([width, -1, 0,
     sizeValue(dark ? [0.05, 0.05, 0.04, 0.03] : [0.08, 0.08, 0.06, 0.04], iconSize)], 28);
   // Static and dynamic: incoming direction XY, bias, intensity.
-  u.set([1, 0, 1, 1], 32);
-  u.set([Math.cos(angle), Math.sin(angle), 0.5, 1], 36);
+  u.set([1, 0, 1, 0], 32); // run 1: static light off
+  u.set([0, 1, 0.5, 1], 36); // run 1: vertical (ictool's container rim is lit top/bottom, not at the light angle)
   u.set([1.1, 1.1, 1, 0], 40); // key, fill, rim brightness
   u[44] = sizeValue([0.8, 0, 0, 0], iconSize);
   return u;

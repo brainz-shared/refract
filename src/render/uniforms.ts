@@ -33,7 +33,8 @@ export function buildUniforms(
   const translucentBorderNorm = Math.max(0.5, 25.8 * res / 1024) / sdfRangePx;
   const refractScalePx = 0.045 * res;
   const lr = (doc.lightAngleDeg * Math.PI) / 180;
-  const ldx = Math.cos(lr), ldy = Math.sin(lr);
+  // Run 1: ictool's layer highlight is a top edge, not lit at the 45 degree light angle (fidelity/HISTORY.md).
+  const ldx = 0 * Math.cos(lr), ldy = 1;
 
   const glassOn = group.glassEnabled && layer.isGlass ? 1 : 0;
   const specOn = glassOn > 0 && group.specular.enabled && sp.enabled ? 1 : 0;
@@ -61,7 +62,7 @@ export function buildUniforms(
     0, 0, 0, ap,
     gc.r, gc.g, gc.b, gcAmount,
     highlightWidthPx, highlightWidthPx, highlightCurvature, sp.spread,
-    0, 0, 0, highlight.staticOpacity, // Neutral shadow RGB, static highlight opacity in W
+    0, 0, 0, 0 * highlight.staticOpacity, // Neutral shadow RGB, static highlight opacity in W
     shadow.offsetX, shadow.offsetY, specOn, highlight.dynamicOpacity,
     glassOn, translucency, usesAssetColor ? 1 : 0, shadow.vibrant ? 1 : 0,
     shapeTop, shapeBottom, shapeBounds.left, shapeBounds.right,

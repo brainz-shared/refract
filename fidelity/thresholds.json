@@ -108,58 +108,58 @@
     "maxDeltaE": 7.4399
   },
   "Dark/256/white": {
-    "maxMae": 9.7221,
-    "maxPctOver10": 10.947,
-    "minPsnr": 21.9384,
+    "maxMae": 6.076,
+    "maxPctOver10": 6.5041,
+    "minPsnr": 26.2633,
     "minMaskIou": 0.9991,
-    "minGlobalSsim": 0.9616,
-    "minWindowedSsim": 0.8768,
-    "maxDeltaE": 3.3354
+    "minGlobalSsim": 0.9894,
+    "minWindowedSsim": 0.9347,
+    "maxDeltaE": 1.9601
   },
   "Dark/32/white": {
-    "maxMae": 14.9187,
-    "maxPctOver10": 20.7324,
-    "minPsnr": 18.4607,
+    "maxMae": 11.7827,
+    "maxPctOver10": 18.584,
+    "minPsnr": 20.3918,
     "minMaskIou": 0.9909,
-    "minGlobalSsim": 0.9214,
-    "minWindowedSsim": 0.6784,
-    "maxDeltaE": 5.2656
+    "minGlobalSsim": 0.9466,
+    "minWindowedSsim": 0.8333,
+    "maxDeltaE": 4.0948
   },
   "Dark/512/white": {
-    "maxMae": 9.7945,
-    "maxPctOver10": 10.7787,
-    "minPsnr": 21.7605,
+    "maxMae": 6.0618,
+    "maxPctOver10": 6.5145,
+    "minPsnr": 26.1121,
     "minMaskIou": 0.999,
-    "minGlobalSsim": 0.9606,
-    "minWindowedSsim": 0.8818,
-    "maxDeltaE": 3.3703
+    "minGlobalSsim": 0.9892,
+    "minWindowedSsim": 0.9429,
+    "maxDeltaE": 1.9585
   },
   "Default/256/white": {
-    "maxMae": 10.0359,
-    "maxPctOver10": 8.1943,
-    "minPsnr": 20.1624,
+    "maxMae": 5.737,
+    "maxPctOver10": 5.0035,
+    "minPsnr": 25.4319,
     "minMaskIou": 0.9991,
-    "minGlobalSsim": 0.9408,
-    "minWindowedSsim": 0.8778,
-    "maxDeltaE": 3.6196
+    "minGlobalSsim": 0.9823,
+    "minWindowedSsim": 0.9359,
+    "maxDeltaE": 2.1316
   },
   "Default/32/white": {
-    "maxMae": 17.9181,
-    "maxPctOver10": 22.666,
-    "minPsnr": 16.649,
+    "maxMae": 13.1342,
+    "maxPctOver10": 19.3359,
+    "minPsnr": 19.2393,
     "minMaskIou": 0.9909,
-    "minGlobalSsim": 0.8794,
-    "minWindowedSsim": 0.688,
-    "maxDeltaE": 6.4825
+    "minGlobalSsim": 0.9324,
+    "minWindowedSsim": 0.7932,
+    "maxDeltaE": 4.6661
   },
   "Default/512/white": {
-    "maxMae": 10.0989,
-    "maxPctOver10": 8.2962,
-    "minPsnr": 20.0885,
+    "maxMae": 5.7448,
+    "maxPctOver10": 4.5566,
+    "minPsnr": 25.5298,
     "minMaskIou": 0.999,
-    "minGlobalSsim": 0.9393,
-    "minWindowedSsim": 0.8834,
-    "maxDeltaE": 3.6471
+    "minGlobalSsim": 0.9819,
+    "minWindowedSsim": 0.9441,
+    "maxDeltaE": 2.1367
   },
   "TintedDark/256/backdrop": {
     "maxMae": 13.1906,
