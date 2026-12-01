@@ -12,6 +12,8 @@ export interface ShapeBounds {
   right: number;
 }
 
+// Run 2: the glass_highlight static light now lights the bottom edge (direction (0,-1)); this is its share of the dynamic opacity.
+const LAYER_BOTTOM_OPACITY = 0.9;
 export function buildUniforms(
   size: number, doc: IconDocument, group: Group, layer: Layer,
   sampledColor: IcColor | null, usesAssetColor: boolean,
@@ -62,7 +64,7 @@ export function buildUniforms(
     0, 0, 0, ap,
     gc.r, gc.g, gc.b, gcAmount,
     highlightWidthPx, highlightWidthPx, highlightCurvature, sp.spread,
-    0, 0, 0, 0 * highlight.staticOpacity, // Neutral shadow RGB, static highlight opacity in W
+    0, 0, 0, LAYER_BOTTOM_OPACITY * highlight.dynamicOpacity, // Neutral shadow RGB, static highlight opacity in W
     shadow.offsetX, shadow.offsetY, specOn, highlight.dynamicOpacity,
     glassOn, translucency, usesAssetColor ? 1 : 0, shadow.vibrant ? 1 : 0,
     shapeTop, shapeBottom, shapeBounds.left, shapeBounds.right,

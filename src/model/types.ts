@@ -116,7 +116,7 @@ export const defaultShadow = (): Shadow => ({
 });
 
 export interface Translucency { enabled: boolean; value: number }
-export const defaultTranslucency = (): Translucency => ({ enabled: false, value: 0.6 });
+export const defaultTranslucency = (): Translucency => ({ enabled: true, value: 0.3 });
 
 export interface Position { x: number; y: number }
 

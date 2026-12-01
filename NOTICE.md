@@ -21,6 +21,7 @@ The Tauri app and its build (`vite.config.ts`, `src-tauri/`) are unchanged.
 
 ## Modified
 - `src/render/compositor.ts`, `src/render/highlightParameters.ts`, `src/render/uniforms.ts`: Default/Dark glass retuned against Apple ictool renders (background gradient span 0.82, container static light off and light vector (0,1), narrower top/bottom rim, thinner layer highlight); measured in `fidelity/HISTORY.md`. Also shifts the WebGPU path (shared constants), not measured there.
+- Run 2 of the same retune: `src/render/glsl.ts` (chiclet_highlight: the omnidirectional edge-ring lobe is applied first, as a darkening; the top and bottom rims add light at 128 px and up instead of mixing to white; rim profile `(1 - d/width)^3` in `glassHighlightStrength`; glass_highlight's second light points at the bottom edge), `src/render/highlightParameters.ts` (layer rim on the edge and wider, dark edge ring, rim widths and opacities), `src/render/uniforms.ts` (bottom-edge layer rim opacity) and `src/model/types.ts` (a glass group without a `translucency` key is enabled at 0.3, as ictool renders it). GLSL only: the WGSL shaders were not changed, so the WebGPU path now differs from WebGL2. Measured in `fidelity/HISTORY.md`; no liquid-composer value used.
 - `fidelity/thresholds.json`: tightened from the retuned measurements.
 - `package.json`: scripts `build:headless` and `test`; dev dependency `playwright-core@1.65.1` (also moves `@webgpu/types` into alphabetical order).
 - `bun.lock`: follows the dependency change.

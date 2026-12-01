@@ -89,7 +89,7 @@ float glassHighlightStrength(float distancePx, vec2 normal, float widthPx,
   float coverage = clamp((widthPx - d) / aa + 0.5, 0.0, 1.0)
     * clamp(d / aa + 0.5, 0.0, 1.0);
   float up = clamp(d / max(widthPx, 1e-6), 0.0, 1.0);
-  float curve = mix(1.0, 1.0 - up, curveAmount);
+  float curve = mix(1.0, pow(1.0 - up, 3.0), clamp(curveAmount / 0.8, 0.0, 1.0)); // run 2: steeper at the edge, longer tail
   float light = clamp((dot(normal, direction) - angularSpread) / max(1.0 - angularSpread, 0.0009765625), 0.0, 1.0);
   float divisor = max(1.0 + (1.0 - light) * bias, 0.0009765625);
   return widthPx > 0.0 ? curve * coverage * light / divisor : 0.0;
@@ -367,7 +367,7 @@ void main() {
   float d = dg.r * sdfRange();
   float coverage = specularOn() * dg.a * P[12].a;
   float staticLight = glassHighlightStrength(d, dg.gb, P[6].x, glyphInset(), P[6].w,
-    vec2(1.0, 0.0), 1.0, P[6].z) * P[7].w * coverage;
+    vec2(0.0, -1.0), 1.0, P[6].z) * P[7].w * coverage;
   float dynamicLight = glassHighlightStrength(d, dg.gb, P[6].y, glyphInset(), P[6].w,
     lightDir(), biasAmount(), P[6].z) * P[8].w * coverage;
   outColor = vec4(P[12].rgb * (staticLight + dynamicLight),
@@ -388,14 +388,17 @@ void main() {
   float brightness[3] = float[3](P[10].x, P[10].y, P[10].z);
   vec3 rgb = bg.rgb;
   for (int l = 0; l < 2; l++) {
-    for (int k = 0; k < 3; k++) {
+    for (int kk = 0; kk < 3; kk++) {
+      int k = (kk + 2) % 3; // run 2: the omnidirectional lobe (the edge ring) goes first, under the top and bottom rims
       vec4 p = lobes[k];
       vec4 light = lights[l];
       vec2 direction = k == 1 ? -light.xy : light.xy;
       float strength = glassHighlightStrength(distancePx, dg.gb, p.x, p.z,
         p.y, direction, light.z, P[11].x);
       float amount = clamp(strength * p.w * light.w * dg.a, 0.0, 1.0);
-      rgb = mix(rgb, vec3(brightness[k] * bg.a), amount);
+      // run 2: at 128 px and up the top and bottom rims add light (ictool's rim excess is equal in all channels; below that mixing
+      // to white measures better); the edge ring mixes to black
+      rgb = (k == 2 || resolution().x < 128.0) ? mix(rgb, vec3(brightness[k] * bg.a), amount) : min(rgb + vec3(brightness[k] * amount * bg.a), vec3(bg.a));
     }
   }
   outColor = vec4(rgb / max(bg.a, 1e-6), bg.a);
