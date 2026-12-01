@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html><head><meta charset="utf-8"><title>refract headless</title></head><body>
+<script type="module">
+  import { renderJobs, rendererInfo } from "./refract-headless.js";
+  const b64 = (b) => { let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+  // renderJobsB64: Playwright cannot return Uint8Array from evaluate; same call with base64 PNGs.
+  const renderJobsB64 = async (bundle, jobs, opts) => (await renderJobs(bundle, jobs, opts)).map((r) => ({ ...r, png: b64(r.png) }));
+  window.refractHeadless = { renderJobs, rendererInfo, renderJobsB64 };
+  document.title = "REFRACT HEADLESS READY";
+</script></body></html>

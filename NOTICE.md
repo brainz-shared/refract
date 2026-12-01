@@ -1,0 +1,25 @@
+# Changes in this fork
+
+SPDX-License-Identifier: MPL-2.0
+
+This repository is a fork of Refract, licensed under MPL-2.0 (see `LICENSE`; third-party notices in `THIRD_PARTY_NOTICES`).
+Upstream base commit: `7b8f11a` ("update: Bump version to 0.1.8"). Upstream source files carry no per-file headers and we added none.
+Our new files carry `SPDX-License-Identifier: MPL-2.0`. The changes below are made available under the same licence.
+
+The Tauri app and its build (`vite.config.ts`, `src-tauri/`) are unchanged.
+
+## Added
+- `src/headless.ts`: headless entry (Canvas2D + WebGL2 only, WebGL2 forced, no React/UI): `renderJobs`, `rendererInfo`. Why: server-side approximate renders (App Master render worker) with the same renderer as the editor canvas.
+- `src/headless-jobs.ts`: pure job validation (renditions, size 16-1024, default backdrops, tint rejection). Why: testable without a GPU.
+- `vite.headless.config.ts`: library build to `dist-headless/refract-headless.js`; injects package version + git commit.
+- `headless.html`: page that loads the library and exposes `window.refractHeadless` for Playwright.
+- `scripts/headless-render.mjs`: renders `.icon` bundle directories to PNG files with headless Chromium (SwiftShader).
+- `scripts/check-published.sh`: fails unless HEAD is contained in `origin/master` (a pinned commit must be public).
+- `tests/headless-jobs.test.ts`, `tests/headless-render.test.ts`, `tests/fixtures/dot.icon/`: tests and a small original fixture icon.
+- `docs/FORK.md`: upstream, pinned base, how consumers pin a commit.
+- `NOTICE.md`: this file.
+
+## Modified
+- `package.json`: scripts `build:headless` and `test`; dev dependency `playwright-core@1.65.1` (also moves `@webgpu/types` into alphabetical order).
+- `bun.lock`: follows the dependency change.
+- `.gitignore`: ignores `dist-headless`.

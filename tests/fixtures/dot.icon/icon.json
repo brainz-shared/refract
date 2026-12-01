@@ -1,0 +1,7 @@
+{
+  "fill": { "solid": "display-p3:0.23727,0.18677,0.73898,1.00000" },
+  "groups": [
+    { "layers": [ { "glass": true, "image-name": "dot.svg", "name": "Dot" } ], "name": "Dot", "shadow": { "kind": "neutral", "opacity": 0.5 }, "specular": true }
+  ],
+  "supported-platforms": { "squares": ["macOS"] }
+}
