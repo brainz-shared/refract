@@ -1,0 +1,272 @@
+{
+  "ClearDark/256/backdrop": {
+    "maxMae": 16.0638,
+    "maxPctOver10": 13.8927,
+    "minPsnr": 20.9018,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.9311,
+    "minWindowedSsim": 0.8258,
+    "maxDeltaE": 4.7797
+  },
+  "ClearDark/256/white": {
+    "maxMae": 16.4394,
+    "maxPctOver10": 14.3861,
+    "minPsnr": 20.5633,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.9519,
+    "minWindowedSsim": 0.8526,
+    "maxDeltaE": 4.8909
+  },
+  "ClearDark/32/backdrop": {
+    "maxMae": 20.83,
+    "maxPctOver10": 18.3691,
+    "minPsnr": 17.2083,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.85,
+    "minWindowedSsim": 0.5349,
+    "maxDeltaE": 6.3598
+  },
+  "ClearDark/32/white": {
+    "maxMae": 23.0763,
+    "maxPctOver10": 22.2363,
+    "minPsnr": 16.5207,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.8828,
+    "minWindowedSsim": 0.6803,
+    "maxDeltaE": 7.0638
+  },
+  "ClearDark/512/backdrop": {
+    "maxMae": 16.086,
+    "maxPctOver10": 13.7995,
+    "minPsnr": 21.0179,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.9341,
+    "minWindowedSsim": 0.8622,
+    "maxDeltaE": 4.7739
+  },
+  "ClearDark/512/white": {
+    "maxMae": 16.3692,
+    "maxPctOver10": 14.0718,
+    "minPsnr": 20.7042,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.9544,
+    "minWindowedSsim": 0.8738,
+    "maxDeltaE": 4.8573
+  },
+  "ClearLight/256/backdrop": {
+    "maxMae": 22.8699,
+    "maxPctOver10": 15.65,
+    "minPsnr": 18.6903,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.8103,
+    "minWindowedSsim": 0.824,
+    "maxDeltaE": 7.4325
+  },
+  "ClearLight/256/white": {
+    "maxMae": 22.9439,
+    "maxPctOver10": 15.692,
+    "minPsnr": 18.6512,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.8662,
+    "minWindowedSsim": 0.8508,
+    "maxDeltaE": 7.4344
+  },
+  "ClearLight/32/backdrop": {
+    "maxMae": 27.4807,
+    "maxPctOver10": 27.0703,
+    "minPsnr": 17.2114,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.6164,
+    "minWindowedSsim": 0.4352,
+    "maxDeltaE": 8.6362
+  },
+  "ClearLight/32/white": {
+    "maxMae": 28.5351,
+    "maxPctOver10": 29.6484,
+    "minPsnr": 16.9524,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.7272,
+    "minWindowedSsim": 0.6659,
+    "maxDeltaE": 8.8392
+  },
+  "ClearLight/512/backdrop": {
+    "maxMae": 22.8841,
+    "maxPctOver10": 15.0143,
+    "minPsnr": 18.6409,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.8125,
+    "minWindowedSsim": 0.8754,
+    "maxDeltaE": 7.4365
+  },
+  "ClearLight/512/white": {
+    "maxMae": 22.9432,
+    "maxPctOver10": 15.0894,
+    "minPsnr": 18.6106,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.867,
+    "minWindowedSsim": 0.8853,
+    "maxDeltaE": 7.4399
+  },
+  "Dark/256/white": {
+    "maxMae": 9.7221,
+    "maxPctOver10": 10.947,
+    "minPsnr": 21.9384,
+    "minMaskIou": 0.9991,
+    "minGlobalSsim": 0.9616,
+    "minWindowedSsim": 0.8768,
+    "maxDeltaE": 3.3354
+  },
+  "Dark/32/white": {
+    "maxMae": 14.9187,
+    "maxPctOver10": 20.7324,
+    "minPsnr": 18.4607,
+    "minMaskIou": 0.9909,
+    "minGlobalSsim": 0.9214,
+    "minWindowedSsim": 0.6784,
+    "maxDeltaE": 5.2656
+  },
+  "Dark/512/white": {
+    "maxMae": 9.7945,
+    "maxPctOver10": 10.7787,
+    "minPsnr": 21.7605,
+    "minMaskIou": 0.999,
+    "minGlobalSsim": 0.9606,
+    "minWindowedSsim": 0.8818,
+    "maxDeltaE": 3.3703
+  },
+  "Default/256/white": {
+    "maxMae": 10.0359,
+    "maxPctOver10": 8.1943,
+    "minPsnr": 20.1624,
+    "minMaskIou": 0.9991,
+    "minGlobalSsim": 0.9408,
+    "minWindowedSsim": 0.8778,
+    "maxDeltaE": 3.6196
+  },
+  "Default/32/white": {
+    "maxMae": 17.9181,
+    "maxPctOver10": 22.666,
+    "minPsnr": 16.649,
+    "minMaskIou": 0.9909,
+    "minGlobalSsim": 0.8794,
+    "minWindowedSsim": 0.688,
+    "maxDeltaE": 6.4825
+  },
+  "Default/512/white": {
+    "maxMae": 10.0989,
+    "maxPctOver10": 8.2962,
+    "minPsnr": 20.0885,
+    "minMaskIou": 0.999,
+    "minGlobalSsim": 0.9393,
+    "minWindowedSsim": 0.8834,
+    "maxDeltaE": 3.6471
+  },
+  "TintedDark/256/backdrop": {
+    "maxMae": 13.1906,
+    "maxPctOver10": 11.4169,
+    "minPsnr": 21.331,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.6537,
+    "minWindowedSsim": 0.8311,
+    "maxDeltaE": 6.7004
+  },
+  "TintedDark/256/white": {
+    "maxMae": 13.6683,
+    "maxPctOver10": 11.991,
+    "minPsnr": 20.8424,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.931,
+    "minWindowedSsim": 0.8601,
+    "maxDeltaE": 6.8682
+  },
+  "TintedDark/32/backdrop": {
+    "maxMae": 13.841,
+    "maxPctOver10": 11.4941,
+    "minPsnr": 20.7545,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.5917,
+    "minWindowedSsim": 0.5131,
+    "maxDeltaE": 7.158
+  },
+  "TintedDark/32/white": {
+    "maxMae": 16.4346,
+    "maxPctOver10": 15.3613,
+    "minPsnr": 19.0617,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.8866,
+    "minWindowedSsim": 0.6618,
+    "maxDeltaE": 8.0034
+  },
+  "TintedDark/512/backdrop": {
+    "maxMae": 13.2736,
+    "maxPctOver10": 11.4656,
+    "minPsnr": 21.184,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.6448,
+    "minWindowedSsim": 0.8675,
+    "maxDeltaE": 6.732
+  },
+  "TintedDark/512/white": {
+    "maxMae": 13.6225,
+    "maxPctOver10": 11.7879,
+    "minPsnr": 20.7677,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.9303,
+    "minWindowedSsim": 0.8796,
+    "maxDeltaE": 6.8546
+  },
+  "TintedLight/256/backdrop": {
+    "maxMae": 27.7375,
+    "maxPctOver10": 86.5871,
+    "minPsnr": 17.529,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.8648,
+    "minWindowedSsim": 0.82,
+    "maxDeltaE": 10.8236
+  },
+  "TintedLight/256/white": {
+    "maxMae": 27.7545,
+    "maxPctOver10": 86.5921,
+    "minPsnr": 17.5138,
+    "minMaskIou": 0.9971,
+    "minGlobalSsim": 0.9056,
+    "minWindowedSsim": 0.8474,
+    "maxDeltaE": 10.8832
+  },
+  "TintedLight/32/backdrop": {
+    "maxMae": 30.7747,
+    "maxPctOver10": 79.8145,
+    "minPsnr": 16.4259,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.7751,
+    "minWindowedSsim": 0.499,
+    "maxDeltaE": 10.5947
+  },
+  "TintedLight/32/white": {
+    "maxMae": 31.2657,
+    "maxPctOver10": 80.9961,
+    "minPsnr": 16.2983,
+    "minMaskIou": 0.9908,
+    "minGlobalSsim": 0.828,
+    "minWindowedSsim": 0.6565,
+    "maxDeltaE": 11.0167
+  },
+  "TintedLight/512/backdrop": {
+    "maxMae": 27.5085,
+    "maxPctOver10": 86.7402,
+    "minPsnr": 17.4819,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.8652,
+    "minWindowedSsim": 0.8576,
+    "maxDeltaE": 10.8612
+  },
+  "TintedLight/512/white": {
+    "maxMae": 27.5388,
+    "maxPctOver10": 86.7906,
+    "minPsnr": 17.4625,
+    "minMaskIou": 0.9976,
+    "minGlobalSsim": 0.9064,
+    "minWindowedSsim": 0.8706,
+    "maxDeltaE": 10.9075
+  }
+}
